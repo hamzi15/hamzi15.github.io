@@ -3,7 +3,9 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://hamzi15.github.io',
-  base: '/portfolio',
+  redirects: {
+    '/portfolio': '/',
+  },
   output: 'static',
   integrations: [react()],
 });
