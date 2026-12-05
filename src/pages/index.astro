@@ -1,0 +1,63 @@
+---
+import { Link } from '@astryxdesign/core/Link';
+import '@astryxdesign/core/astryx.css';
+import '@astryxdesign/theme-neutral/theme.css';
+import 'lenis/dist/lenis.css';
+import { selectedProjects } from '../data/projects';
+---
+
+<!doctype html>
+<html lang="en" data-astryx-theme="neutral">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Selected software engineering projects by Hamza Asaad." />
+    <title>Hamza Asaad | Selected Work</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Hamza Asaad</h1>
+        <p>Lead Software Engineer</p>
+        <Link href="#selected-work" hasUnderline>View selected work</Link>
+      </header>
+
+      <section id="selected-work" aria-labelledby="selected-work-heading">
+        <h2 id="selected-work-heading">Selected work</h2>
+        {selectedProjects.map((project) => (
+          <article>
+            <h3>{project.name}</h3>
+            <p>{project.summary}</p>
+            <p>{project.contribution}</p>
+            {project.website && <a href={project.website}>Visit {project.name}</a>}
+          </article>
+        ))}
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://linkedin.com/in/hamzaasaad">Connect on LinkedIn</a>
+      <a href="https://github.com/hamzi15">GitHub</a>
+    </footer>
+
+    <script>
+      import Lenis from 'lenis';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let scroll: Lenis | undefined;
+
+      function updateScrolling() {
+        if (reducedMotion.matches) {
+          scroll?.destroy();
+          scroll = undefined;
+          return;
+        }
+
+        scroll ??= new Lenis({ autoRaf: true, anchors: true });
+      }
+
+      updateScrolling();
+      reducedMotion.addEventListener('change', updateScrolling);
+    </script>
+  </body>
+</html>
